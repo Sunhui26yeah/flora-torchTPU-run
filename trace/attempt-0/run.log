@@ -1,0 +1,96 @@
+=== 2026-12-28T21:45:59Z STEP: test -d ~/flora/repo || git clone -q https://github.com/Sunhui26yeah/flora-torchTPU-run ~/flora/repo; git -C ~/flora/repo log --oneline -1
+9bdf0b5 Add: SELECTION.md with the chosen experiment and the consistency criteria
+=== 2026-12-28T21:46:00Z EXIT 0
+=== 2026-12-28T21:46:00Z STEP: rm -rf ~/flora/venv && python3.12 -m venv ~/flora/venv && ~/flora/venv/bin/python --version
+Python 3.12.16
+=== 2026-12-28T21:46:03Z EXIT 0
+=== 2026-12-28T21:46:03Z STEP: ~/flora/venv/bin/python -m pip install -q -U pip uv
+=== 2026-12-28T21:46:06Z EXIT 0
+=== 2026-12-28T21:46:06Z STEP: ~/flora/venv/bin/python -m pip install -q torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu
+=== 2026-12-28T21:46:50Z EXIT 0
+=== 2026-12-28T21:46:50Z STEP: ~/flora/venv/bin/python -m uv pip install -q --python ~/flora/venv/bin/python transformers==4.38.2 accelerate==0.27.2 datasets==2.17.1 bitsandbytes==0.42.0 tensorboard==2.16.2 'numpy<2' scipy
+=== 2026-12-28T21:46:52Z EXIT 0
+=== 2026-12-28T21:46:52Z STEP: ~/flora/venv/bin/python -m uv pip install -q --python ~/flora/venv/bin/python --no-deps -e ~/flora/repo
+=== 2026-12-28T21:46:53Z EXIT 0
+=== 2026-12-28T21:46:53Z STEP: ~/flora/venv/bin/python -m pip check || true
+torch-tpu 0.3.0 has requirement numpy>=2, but you have numpy 1.26.4.
+torch-tpu 0.3.0 has requirement tensorboard>=2.20, but you have tensorboard 2.16.2.
+=== 2026-12-28T21:46:53Z EXIT 0
+=== 2026-12-28T21:46:53Z STEP: ~/flora/venv/bin/python -m pip list 2>/dev/null | grep -i -E '^(torch|numpy|transformers|tokenizers|accelerate|datasets|bitsandbytes|jax|libtpu|tensorboard) '
+accelerate              0.27.2
+bitsandbytes            0.42.0
+datasets                2.17.1
+libtpu                  0.0.55
+numpy                   1.26.4
+tensorboard             2.16.2
+tokenizers              0.15.2
+torch                   2.16.0+cpu
+transformers            4.38.2
+=== 2026-12-28T21:46:53Z EXIT 0
+
+=== 2026-12-28T21:47:12Z STEP: ~/flora/venv/bin/python -m uv pip install -q --python ~/flora/venv/bin/python 'numpy>=2' 'tensorboard>=2.20'
+=== 2026-12-28T21:47:13Z EXIT 0
+=== 2026-12-28T21:47:13Z STEP: ~/flora/venv/bin/python -m pip check
+No broken requirements found.
+=== 2026-12-28T21:47:14Z EXIT 0
+=== 2026-12-28T21:47:14Z STEP: ~/flora/venv/bin/python -m pip list 2>/dev/null | grep -i -E '^(torch|torch-tpu|numpy|transformers|tokenizers|accelerate|datasets|bitsandbytes|libtpu|tensorboard|pyarrow) '
+accelerate              0.27.2
+bitsandbytes            0.42.0
+datasets                2.17.1
+libtpu                  0.0.55
+numpy                   2.6.0
+pyarrow                 27.0.0
+tensorboard             2.22.0
+tokenizers              0.15.2
+torch                   2.16.0+cpu
+transformers            4.38.2
+=== 2026-12-28T21:47:14Z EXIT 0
+=== 2026-12-28T21:47:14Z STEP: cd ~/flora && HF_HOME=~/flora/hf ~/flora/venv/bin/python -c 'import numpy, transformers, datasets, accelerate; from datasets import load_dataset; d=load_dataset("wikitext","wikitext-2-raw-v1"); print(d); from transformers import AutoTokenizer, AutoModelForCausalLM; t=AutoTokenizer.from_pretrained("gpt2"); m=AutoModelForCausalLM.from_pretrained("gpt2"); print("ok", numpy.__version__, sum(p.numel() for p in m.parameters()))' 2>&1 | grep -v -E 'Downloading|Generating|it/s\]' 
+Traceback (most recent call last):
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/torch/__init__.py", line 3561, in _import_device_backends
+    entrypoint = backend_extension.load()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+    module = import_module(match.group('module'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/torch_tpu/__init__.py", line 35, in <module>
+    from torch_tpu import _loader as _  # pylint: disable=g-import-not-at-top  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/torch_tpu/_loader.py", line 45, in <module>
+    from torch_tpu._internal import env
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/torch_tpu/_versioned_so_loader.py", line 213, in create_module
+    return self._real_loader.create_module(spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: /home/huisun/flora/venv/lib/python3.12/site-packages/torch_tpu/_internal/../csrc/common/glue_2_15_0/libpywrap_2_15_0_common.so: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/transformers/__init__.py", line 26, in <module>
+    from . import dependency_versions_check
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/transformers/dependency_versions_check.py", line 16, in <module>
+    from .utils.versions import require_version, require_version_core
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/transformers/utils/__init__.py", line 33, in <module>
+    from .generic import (
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 442, in <module>
+    import torch.utils._pytree as _torch_pytree
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/torch/__init__.py", line 3608, in <module>
+    _import_device_backends()
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/torch/__init__.py", line 3565, in _import_device_backends
+    raise RuntimeError(
+RuntimeError: Failed to load the backend extension: torch_tpu. You can disable extension auto-loading with TORCH_DEVICE_BACKEND_AUTOLOAD=0.
+=== 2026-12-28T21:47:21Z EXIT 0
