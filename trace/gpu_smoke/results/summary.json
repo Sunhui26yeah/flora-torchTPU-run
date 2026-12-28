@@ -1,0 +1,23 @@
+{
+ "steps": 50,
+ "first_loss": 3.818359375,
+ "mean_loss": 3.55369140625,
+ "all_losses_finite": true,
+ "eval_steps": [
+  50
+ ],
+ "perplexity": [
+  26.609012603759766
+ ],
+ "eval_loss": [
+  3.28125
+ ],
+ "final_perplexity": 26.609012603759766,
+ "final_eval_loss": 3.28125,
+ "logged_perplexity_eval_loss": [
+  [
+   26.609013186724894,
+   3.28125
+  ]
+ ]
+}

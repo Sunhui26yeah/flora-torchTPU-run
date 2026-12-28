@@ -1,0 +1,13 @@
+{
+ "start_utc": "2026-12-28T21:44:20Z",
+ "end_utc": "2026-12-28T21:45:36Z",
+ "exit_code": 0,
+ "wall_time_s": 76.229217202,
+ "run": "gpu_smoke",
+ "host": "issta-g2 (NVIDIA L4)",
+ "type": "smoke",
+ "sha": "9bdf0b5492e8ad631360c011facd5af640a2d740",
+ "code": "original (commit 1), unmodified",
+ "final_perplexity": 26.609012603759766,
+ "final_eval_loss": 3.28125
+}
