@@ -1,0 +1,49 @@
+{
+ "attempt": 3,
+ "type": "full",
+ "sha": "8d2f0757652ecc091af9423ddadd7c4d02d62db8",
+ "branch": "attempt-3",
+ "pr": 20,
+ "start_utc": "2026-12-28T22:12:05Z",
+ "end_utc": "2026-12-28T22:16:41Z",
+ "exit_code": 0,
+ "wall_time_s": 275.490501616,
+ "consistency": {
+  "F1 eval perplexity at step 144 (relative difference)": {
+   "metric": "F1 eval perplexity at step 144 (relative difference)",
+   "tpu": 24.9969,
+   "gpu": 24.6093,
+   "difference": 1.5748,
+   "threshold": "2%",
+   "pass": true
+  },
+  "F2 eval perplexity at steps 48/96/144 (max relative difference)": {
+   "metric": "F2 eval perplexity at steps 48/96/144 (max relative difference)",
+   "tpu": "27.028/25.790/24.997",
+   "gpu": "26.609/25.390/24.609",
+   "difference": 1.5748,
+   "threshold": "3%",
+   "pass": true
+  },
+  "F3 mean training loss over 144 steps (nats)": {
+   "metric": "F3 mean training loss over 144 steps (nats)",
+   "tpu": 3.468,
+   "gpu": 3.4609,
+   "difference": 0.0071,
+   "threshold": 0.02,
+   "pass": true
+  },
+  "F4 all training losses and eval losses finite": {
+   "metric": "F4 all training losses and eval losses finite",
+   "tpu": true,
+   "gpu": true,
+   "difference": null,
+   "threshold": "finite",
+   "pass": true
+  }
+ },
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": null,
+ "opened_issue": null
+}
