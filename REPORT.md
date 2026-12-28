@@ -77,13 +77,13 @@ Environment-only fix (attempt 0): torch==2.15.0+cpu, numpy>=2, tensorboard>=2.20
 <!--FILL-->
 ## Errors (`trace/errors.jsonl`, `error`/`warning` issues)
 
-**18 distinct errors** (11 errors, 7 warnings), **38 occurrences**. None is open.
+**19 distinct errors** (12 errors, 7 warnings), **39 occurrences**. None is open.
 
 | Grouping | Distinct | Occurrences |
 |---|---|---|
-| by cause | cause-device: 1, cause-env: 6, cause-infra: 2, cause-numerics: 1, cause-tooling: 6, cause-unsupported-op: 2 | cause-device: 1, cause-env: 22, cause-infra: 2, cause-numerics: 1, cause-tooling: 6, cause-unsupported-op: 6 |
-| by host | gpu: 4, local: 5, tpu: 9 | gpu: 6, local: 5, tpu: 27 |
-| by phase | migration: 9, reporting: 3, selection-setup: 6 | migration: 27, reporting: 3, selection-setup: 8 |
+| by cause | cause-device: 1, cause-env: 6, cause-infra: 2, cause-numerics: 1, cause-tooling: 7, cause-unsupported-op: 2 | cause-device: 1, cause-env: 22, cause-infra: 2, cause-numerics: 1, cause-tooling: 7, cause-unsupported-op: 6 |
+| by host | gpu: 4, local: 6, tpu: 9 | gpu: 6, local: 6, tpu: 27 |
+| by phase | migration: 9, reporting: 4, selection-setup: 6 | migration: 27, reporting: 4, selection-setup: 8 |
 
 | Id | Issue | Host | Phase | Kind | Occurrences | First line (shortened) | Resolution |
 |---|---|---|---|---|---|---|---|
@@ -105,21 +105,22 @@ Environment-only fix (attempt 0): torch==2.15.0+cpu, numpy>=2, tensorboard>=2.20
 | E16 | #21 | local | reporting | error | 1 | ModuleNotFoundError: No module named 'matplotlib' | resolved: ran curves.py with a scratch venv that has matplotlib |
 | E17 | #22 | local | reporting | error | 1 | FileNotFoundError: [Errno 2] No such file or directory: '.../trace/attempt-0/dif | resolved: added an empty trace/attempt-0/diff_vs_main.diff (the attempt changed no file) and reran records.py |
 | E18 | #23 | local | reporting | warning | 1 | DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and sched | resolved: usage.py now uses datetime.fromtimestamp(t, timezone.utc); reran without the warning |
+| E19 | #24 | local | reporting | error | 1 | nothing to commit, working tree clean | resolved: nothing to do: the change was already in commit df3527a |
 
 - **Ignored** (closed as not planned, with the reason in the issue): E6, E9, E12, E13, E15. They are deprecation or informational notices, expected bitsandbytes messages on a machine without CUDA, and the float32-matmul default that no matmul in this experiment uses.
-- **Occurred outside any attempt** (at least once): E1, E2, E3, E4, E5, E6, E9, E10, E12, E13, E14, E15, E16, E17, E18.
+- **Occurred outside any attempt** (at least once): E1, E2, E3, E4, E5, E6, E9, E10, E12, E13, E14, E15, E16, E17, E18, E19.
 - **Remain open:** none.
 
 ## Agent tokens, cost and time
 
-Counted from this session's transcript and its one subagent (`trace_local/agent/`), de-duplicated by message id, up to 2026-12-28T22:21:00Z. Prices are Claude Opus 5.5 list prices: $4 input, $8 cache write, $0.20 cache read and $20 output per million tokens.
+Counted from this session's transcript and its one subagent (`trace_local/agent/`), de-duplicated by message id, up to 2026-12-28T22:23:23Z. Prices are Claude Opus 5.5 list prices: $4 input, $8 cache write, $0.20 cache read and $20 output per million tokens.
 
 | Phase | API calls | Input | Cache write | Cache read | Output | Est. cost (USD) | Wall (min) | Excluded runs (min) | Agent operation time (min) |
 |---|---|---|---|---|---|---|---|---|---|
 | selection_and_setup | 27 | 54 | 179,601 | 2,478,963 | 46,041 | 2.85 | 14.4 | 1.5 | 13.0 |
 | migration | 28 | 56 | 61,171 | 4,835,840 | 43,602 | 2.33 | 30.7 | 19.5 | 11.2 |
-| reporting | 13 | 26 | 17,800 | 2,749,897 | 9,201 | 0.88 | 4.3 | 0.0 | 4.3 |
-| total | 68 | 136 | 258,572 | 10,064,700 | 98,844 | 6.06 | 49.5 | 20.9 | 28.6 |
+| reporting | 20 | 40 | 33,298 | 4,338,049 | 21,129 | 1.56 | 6.7 | 0.0 | 6.7 |
+| total | 75 | 150 | 274,070 | 11,652,852 | 110,772 | 6.74 | 51.9 | 20.9 | 30.9 |
 
 Agent operation time excludes every training run from launch to end (GPU and TPU, smoke and full; intervals in `MIGRATION_LOG.md`). There were no waits for a reply.
 
