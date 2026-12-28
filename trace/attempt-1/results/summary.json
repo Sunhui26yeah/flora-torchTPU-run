@@ -1,0 +1,12 @@
+{
+ "steps": 0,
+ "first_loss": null,
+ "mean_loss": null,
+ "all_losses_finite": false,
+ "eval_steps": [],
+ "perplexity": [],
+ "eval_loss": [],
+ "final_perplexity": null,
+ "final_eval_loss": null,
+ "logged_perplexity_eval_loss": []
+}
