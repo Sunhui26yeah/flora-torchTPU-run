@@ -20,7 +20,14 @@ from accelerate import Accelerator
 from torch.optim.optimizer import Optimizer
 
 logger = logging.getLogger(__name__)
-quant_fn = bnbf.quantize_blockwise
+
+
+def quant_fn(A: torch.Tensor):
+    # bitsandbytes has blockwise-quantization kernels for CUDA and CPU tensors only; quantize tensors of other
+    # devices (TorchTPU) on a CPU copy. The quantized state then lives on the CPU; dequant results are moved back.
+    return bnbf.quantize_blockwise(A if A.device.type in ("cuda", "cpu") else A.cpu())
+
+
 dequant_fn = bnbf.dequantize_blockwise
 
 
@@ -163,7 +170,7 @@ def flora_step_(optimizer: Optimizer, group: Dict, p: torch.Tensor, grad: Option
         update.mul_(grad)
     else:
         if group["quantization"]:
-            exp_avg_sq = dequant_fn(*state["exp_avg_sq"])
+            exp_avg_sq = dequant_fn(*state["exp_avg_sq"]).to(grad.device)
         else:
             exp_avg_sq = state["exp_avg_sq"]
         exp_avg_sq.mul_(beta2t).add_(update, alpha=(1.0 - beta2t))
@@ -173,7 +180,7 @@ def flora_step_(optimizer: Optimizer, group: Dict, p: torch.Tensor, grad: Option
 
     if use_first_moment:
         if group["quantization"]:
-            state["exp_avg"] = dequant_fn(*state["exp_avg"])
+            state["exp_avg"] = dequant_fn(*state["exp_avg"]).to(grad.device)
         if not factored_momentum:
             update = update * (1 - b1) + state["exp_avg"] * b1
             state["exp_avg"].copy_(update)
