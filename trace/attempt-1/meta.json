@@ -1,0 +1,20 @@
+{
+ "attempt": 1,
+ "type": "smoke",
+ "sha": "13a8bd1f254698a83d66840741a7848536677857",
+ "branch": "attempt-1",
+ "pr": 12,
+ "start_utc": "2026-12-28T21:53:25Z",
+ "end_utc": "2026-12-28T22:03:40Z",
+ "exit_code": 143,
+ "wall_time_s": 615.07173436,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "Device: cpu",
+ "fixes_issue": null,
+ "opened_issue": [
+  18,
+  13,
+  14
+ ]
+}
