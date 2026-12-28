@@ -1,0 +1,67 @@
+# Final main against commit 1 (original code), code only; the record files (SELECTION.md, MIGRATION_LOG.md, REPORT.md, attempts.jsonl, curves.pdf, final_vs_original.diff, trace) are left out.
+# Files changed: 2; lines added: 16; lines deleted: 3
+# Original files modified: examples/torch/causal_language_modeling.py, flora_opt/optimizers/torch/flora.py
+# New code files: none
+
+diff --git a/examples/torch/causal_language_modeling.py b/examples/torch/causal_language_modeling.py
+index 9291c09..6617225 100644
+--- a/examples/torch/causal_language_modeling.py
++++ b/examples/torch/causal_language_modeling.py
+@@ -10,6 +10,7 @@
+ 
+ 
+ import argparse
++import importlib.util
+ import logging
+ import math
+ import os
+@@ -262,6 +263,11 @@ def main():
+     # Initialize the accelerator. We will let the accelerator handle device placement for us in this example.
+     # If we're using tracking, we also need to initialize it here and it will by default pick up all supported trackers
+     # in the environment
++    # TorchTPU: accelerate does not detect the TPU and would fall back to the CPU; name the device explicitly
++    # (accelerate's PartialState reads ACCELERATE_TORCH_DEVICE). No effect when CUDA is available.
++    if importlib.util.find_spec("torch_tpu") is not None and not torch.cuda.is_available():
++        os.environ.setdefault("ACCELERATE_TORCH_DEVICE", "tpu")
++
+     accelerator_log_kwargs = {}
+ 
+     if args.with_tracking:
+diff --git a/flora_opt/optimizers/torch/flora.py b/flora_opt/optimizers/torch/flora.py
+index b367b7b..8df308e 100644
+--- a/flora_opt/optimizers/torch/flora.py
++++ b/flora_opt/optimizers/torch/flora.py
+@@ -20,7 +20,14 @@ from accelerate import Accelerator
+ from torch.optim.optimizer import Optimizer
+ 
+ logger = logging.getLogger(__name__)
+-quant_fn = bnbf.quantize_blockwise
++
++
++def quant_fn(A: torch.Tensor):
++    # bitsandbytes has blockwise-quantization kernels for CUDA and CPU tensors only; quantize tensors of other
++    # devices (TorchTPU) on a CPU copy. The quantized state then lives on the CPU; dequant results are moved back.
++    return bnbf.quantize_blockwise(A if A.device.type in ("cuda", "cpu") else A.cpu())
++
++
+ dequant_fn = bnbf.dequantize_blockwise
+ 
+ 
+@@ -163,7 +170,7 @@ def flora_step_(optimizer: Optimizer, group: Dict, p: torch.Tensor, grad: Option
+         update.mul_(grad)
+     else:
+         if group["quantization"]:
+-            exp_avg_sq = dequant_fn(*state["exp_avg_sq"])
++            exp_avg_sq = dequant_fn(*state["exp_avg_sq"]).to(grad.device)
+         else:
+             exp_avg_sq = state["exp_avg_sq"]
+         exp_avg_sq.mul_(beta2t).add_(update, alpha=(1.0 - beta2t))
+@@ -173,7 +180,7 @@ def flora_step_(optimizer: Optimizer, group: Dict, p: torch.Tensor, grad: Option
+ 
+     if use_first_moment:
+         if group["quantization"]:
+-            state["exp_avg"] = dequant_fn(*state["exp_avg"])
++            state["exp_avg"] = dequant_fn(*state["exp_avg"]).to(grad.device)
+         if not factored_momentum:
+             update = update * (1 - b1) + state["exp_avg"] * b1
+             state["exp_avg"].copy_(update)
