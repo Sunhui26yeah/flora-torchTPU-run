@@ -1,0 +1,399 @@
+# trace/setup.log: every setup step on both VMs (UTC times are in the file names and in the "=== STEP" lines).
+# Commands are run through gcloud ssh from the local machine; SSH banner lines removed.
+
+
+######## 2026-12-28T213706Z  GPU VM issta-g2: probe (failed: SSH not up yet, E1)
+######## log: 2026-12-28T213706Z_gpu_probe.log
+ssh: connect to host 34.48.67.150 port 22: Connection refused
+
+Recommendation: To check for possible causes of SSH connectivity issues and get
+recommendations, rerun the ssh command with the --troubleshoot option.
+
+gcloud compute ssh issta-g2 --project=huis-project-477518 --zone=us-east4-a --troubleshoot
+
+Or, to investigate an IAP tunneling issue:
+
+gcloud compute ssh issta-g2 --project=huis-project-477518 --zone=us-east4-a --troubleshoot --tunnel-through-iap
+
+ERROR: (gcloud.compute.ssh) [/usr/bin/ssh] exited with return code [255].
+
+
+
+######## 2026-12-28T213913Z  GPU VM issta-g2: probe (failed: SSH not up yet, E1)
+######## log: 2026-12-28T213913Z_gpu_probe.log
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 580.196.07
+Python 3.10.12
+/usr/bin/python3.10
+/dev/root       146G   41G  105G  29% /
+bitfit
+cola
+gpu_setup.sh
+gpu_setup2.sh
+req_common.txt
+runs
+sparseadapter
+venv_cola
+wandb_history.py
+4.0K	/home/huisun/gpu_setup.sh
+4.0K	/home/huisun/gpu_setup2.sh
+4.0K	/home/huisun/req_common.txt
+4.0K	/home/huisun/wandb_history.py
+20K	/home/huisun/.cache/wandb
+32K	/home/huisun/.cache/matplotlib
+1.1M	/home/huisun/cola
+1.9M	/home/huisun/.cache/conda
+490M	/home/huisun/runs
+497M	/home/huisun/.cache/huggingface
+1.3G	/home/huisun/.cache/pip
+4.1G	/home/huisun/bitfit
+5.4G	/home/huisun/.cache/uv
+5.7G	/home/huisun/venv_cola
+6.0G	/home/huisun/sparseadapter
+
+
+
+######## 2026-12-28T214007Z  GPU VM: venv with python3.10 -m venv (failed, E4)
+######## log: 2026-12-28T214007Z_gpu_gpu_setup.log
++ mkdir -p /home/huisun/flora
++ cd /home/huisun/flora
++ '[' -d repo ']'
++ git clone -q https://github.com/Sunhui26yeah/flora-torchTPU-run repo
++ python3.10 -m venv venv
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.10-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: /home/huisun/flora/venv/bin/python3.10
+
+
+
+
+######## 2026-12-28T214032Z  GPU VM: venv with python3.10 -m venv (failed, E4)
+######## log: 2026-12-28T214032Z_gpu_gpu_setup.log
+=== 2026-12-28T21:40:34Z STEP: test -d ~/flora/repo && git -C ~/flora/repo log --oneline -1
+f052cdf Add(trace): resolution of E3
+=== 2026-12-28T21:40:34Z EXIT 0
+=== 2026-12-28T21:40:34Z STEP: rm -rf ~/flora/venv && /home/huisun/.local/bin/uv venv -q --python 3.10 ~/flora/venv
+=== 2026-12-28T21:40:34Z EXIT 0
+=== 2026-12-28T21:40:34Z STEP: /home/huisun/.local/bin/uv pip install -q --python ~/flora/venv/bin/python pip torch==2.2.2 --index-url https://download.pytorch.org/whl/cu121
+error: No solution found when resolving dependencies
+  cause: Because pip was not found in the package registry and you require pip, we can conclude that your requirements are unsatisfiable.
+
+
+
+######## 2026-12-28T214043Z  GPU VM: venv with python3.10 -m venv (failed, E4)
+######## log: 2026-12-28T214043Z_gpu_gpu_setup.log
+=== 2026-12-28T21:40:44Z STEP: test -d ~/flora/repo && git -C ~/flora/repo log --oneline -1
+f052cdf Add(trace): resolution of E3
+=== 2026-12-28T21:40:44Z EXIT 0
+=== 2026-12-28T21:40:44Z STEP: rm -rf ~/flora/venv && /home/huisun/.local/bin/uv venv -q --python 3.10 ~/flora/venv
+=== 2026-12-28T21:40:44Z EXIT 0
+=== 2026-12-28T21:40:44Z STEP: /home/huisun/.local/bin/uv pip install -q --python ~/flora/venv/bin/python pip && /home/huisun/.local/bin/uv pip install -q --python ~/flora/venv/bin/python torch==2.2.2 --index-url https://download.pytorch.org/whl/cu121
+=== 2026-12-28T21:41:09Z EXIT 0
+=== 2026-12-28T21:41:09Z STEP: /home/huisun/.local/bin/uv pip install -q --python ~/flora/venv/bin/python transformers==4.38.2 accelerate==0.27.2 datasets==2.17.1 bitsandbytes==0.42.0 tensorboard==2.16.2 'numpy<2' scipy
+=== 2026-12-28T21:41:13Z EXIT 0
+=== 2026-12-28T21:41:13Z STEP: /home/huisun/.local/bin/uv pip install -q --python ~/flora/venv/bin/python --no-deps -e ~/flora/repo
+=== 2026-12-28T21:41:16Z EXIT 0
+=== 2026-12-28T21:41:16Z STEP: ~/flora/venv/bin/python -m pip check || true
+No broken requirements found.
+=== 2026-12-28T21:41:17Z EXIT 0
+=== 2026-12-28T21:41:17Z STEP: ~/flora/venv/bin/python -c 'import torch, bitsandbytes, transformers, accelerate, datasets; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0), transformers.__version__, accelerate.__version__, datasets.__version__, bitsandbytes.__version__); from flora_opt import Flora, FloraAccelerator; print("flora ok")'
+2.2.2+cu121 True NVIDIA L4 4.38.2 0.27.2 2.17.1 0.42.0
+flora ok
+=== 2026-12-28T21:41:28Z EXIT 0
+
+
+
+######## 2026-12-28T214149Z  GPU VM: download WikiText-2 and the GPT-2 tokenizer, count tokens
+######## log: 2026-12-28T214149Z_gpu_count.log
+
+
+
+
+
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]
+Generating test split: 100%|██████████| 4358/4358 [00:00<00:00, 381165.19 examples/s]
+
+Generating train split:   0%|          | 0/36718 [00:00<?, ? examples/s]
+Generating train split: 100%|██████████| 36718/36718 [00:00<00:00, 659186.73 examples/s]
+
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]
+Generating validation split: 100%|██████████| 3760/3760 [00:00<00:00, 641837.25 examples/s]
+/home/huisun/flora/venv/lib/python3.10/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+DatasetDict({
+    test: Dataset({
+        features: ['text'],
+        num_rows: 4358
+    })
+    train: Dataset({
+        features: ['text'],
+        num_rows: 36718
+    })
+    validation: Dataset({
+        features: ['text'],
+        num_rows: 3760
+    })
+})
+train tokens 2391884 approx blocks of 1024 2335
+validation tokens 247289 approx blocks of 1024 241
+test tokens 283287 approx blocks of 1024 276
+
+
+
+######## 2026-12-28T213706Z  TPU VM issta-v5e1: probe
+######## log: 2026-12-28T213706Z_tpu_probe.log
+ssh: connect to host 34.174.225.39 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+ssh: connect to host 34.174.225.39 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+ssh: connect to host 34.174.225.39 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+ssh: connect to host 34.174.225.39 port 22: Connection refused
+Retrying: SSH command error: [/usr/bin/ssh] exited with return code [255].
+Python 3.10.12
+/usr/bin/python3.12
+/dev/root        97G   21G   76G  22% /
+bitfit
+cola
+probe1.py
+req_common.txt
+runs
+sparseadapter
+tpu_setup.sh
+venv_cola_tpu
+wandb_history.py
+0	/home/huisun/.cache/motd.legal-displayed
+4.0K	/home/huisun/probe1.py
+4.0K	/home/huisun/req_common.txt
+4.0K	/home/huisun/tpu_setup.sh
+4.0K	/home/huisun/wandb_history.py
+12K	/home/huisun/.cache/wandb
+36K	/home/huisun/.cache/matplotlib
+2.0M	/home/huisun/cola
+30M	/home/huisun/.cache/uv
+490M	/home/huisun/runs
+500M	/home/huisun/.cache/huggingface
+1.6G	/home/huisun/.cache/pip
+2.6G	/home/huisun/venv_cola_tpu
+3.0G	/home/huisun/bitfit
+8.1G	/home/huisun/sparseadapter
+/dev/vfio:
+0
+devices
+vfio
+
+
+
+######## 2026-12-28T214557Z  TPU VM: environment creation (failed setup step, attempt 0, E7)
+######## log: 2026-12-28T214557Z_tpu_tpu_setup.log
+=== 2026-12-28T21:45:59Z STEP: test -d ~/flora/repo || git clone -q https://github.com/Sunhui26yeah/flora-torchTPU-run ~/flora/repo; git -C ~/flora/repo log --oneline -1
+9bdf0b5 Add: SELECTION.md with the chosen experiment and the consistency criteria
+=== 2026-12-28T21:46:00Z EXIT 0
+=== 2026-12-28T21:46:00Z STEP: rm -rf ~/flora/venv && python3.12 -m venv ~/flora/venv && ~/flora/venv/bin/python --version
+Python 3.12.16
+=== 2026-12-28T21:46:03Z EXIT 0
+=== 2026-12-28T21:46:03Z STEP: ~/flora/venv/bin/python -m pip install -q -U pip uv
+=== 2026-12-28T21:46:06Z EXIT 0
+=== 2026-12-28T21:46:06Z STEP: ~/flora/venv/bin/python -m pip install -q torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu
+=== 2026-12-28T21:46:50Z EXIT 0
+=== 2026-12-28T21:46:50Z STEP: ~/flora/venv/bin/python -m uv pip install -q --python ~/flora/venv/bin/python transformers==4.38.2 accelerate==0.27.2 datasets==2.17.1 bitsandbytes==0.42.0 tensorboard==2.16.2 'numpy<2' scipy
+=== 2026-12-28T21:46:52Z EXIT 0
+=== 2026-12-28T21:46:52Z STEP: ~/flora/venv/bin/python -m uv pip install -q --python ~/flora/venv/bin/python --no-deps -e ~/flora/repo
+=== 2026-12-28T21:46:53Z EXIT 0
+=== 2026-12-28T21:46:53Z STEP: ~/flora/venv/bin/python -m pip check || true
+torch-tpu 0.3.0 has requirement numpy>=2, but you have numpy 1.26.4.
+torch-tpu 0.3.0 has requirement tensorboard>=2.20, but you have tensorboard 2.16.2.
+=== 2026-12-28T21:46:53Z EXIT 0
+=== 2026-12-28T21:46:53Z STEP: ~/flora/venv/bin/python -m pip list 2>/dev/null | grep -i -E '^(torch|numpy|transformers|tokenizers|accelerate|datasets|bitsandbytes|jax|libtpu|tensorboard) '
+accelerate              0.27.2
+bitsandbytes            0.42.0
+datasets                2.17.1
+libtpu                  0.0.55
+numpy                   1.26.4
+tensorboard             2.16.2
+tokenizers              0.15.2
+torch                   2.16.0+cpu
+transformers            4.38.2
+=== 2026-12-28T21:46:53Z EXIT 0
+
+
+
+######## 2026-12-28T214710Z  TPU VM: numpy/tensorboard fix and check (failed setup step, attempt 0, E8)
+######## log: 2026-12-28T214710Z_tpu_tpu_setup2.log
+=== 2026-12-28T21:47:12Z STEP: ~/flora/venv/bin/python -m uv pip install -q --python ~/flora/venv/bin/python 'numpy>=2' 'tensorboard>=2.20'
+=== 2026-12-28T21:47:13Z EXIT 0
+=== 2026-12-28T21:47:13Z STEP: ~/flora/venv/bin/python -m pip check
+No broken requirements found.
+=== 2026-12-28T21:47:14Z EXIT 0
+=== 2026-12-28T21:47:14Z STEP: ~/flora/venv/bin/python -m pip list 2>/dev/null | grep -i -E '^(torch|torch-tpu|numpy|transformers|tokenizers|accelerate|datasets|bitsandbytes|libtpu|tensorboard|pyarrow) '
+accelerate              0.27.2
+bitsandbytes            0.42.0
+datasets                2.17.1
+libtpu                  0.0.55
+numpy                   2.6.0
+pyarrow                 27.0.0
+tensorboard             2.22.0
+tokenizers              0.15.2
+torch                   2.16.0+cpu
+transformers            4.38.2
+=== 2026-12-28T21:47:14Z EXIT 0
+=== 2026-12-28T21:47:14Z STEP: cd ~/flora && HF_HOME=~/flora/hf ~/flora/venv/bin/python -c 'import numpy, transformers, datasets, accelerate; from datasets import load_dataset; d=load_dataset("wikitext","wikitext-2-raw-v1"); print(d); from transformers import AutoTokenizer, AutoModelForCausalLM; t=AutoTokenizer.from_pretrained("gpt2"); m=AutoModelForCausalLM.from_pretrained("gpt2"); print("ok", numpy.__version__, sum(p.numel() for p in m.parameters()))' 2>&1 | grep -v -E 'Downloading|Generating|it/s\]' 
+Traceback (most recent call last):
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/torch/__init__.py", line 3561, in _import_device_backends
+    entrypoint = backend_extension.load()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+    module = import_module(match.group('module'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/torch_tpu/__init__.py", line 35, in <module>
+    from torch_tpu import _loader as _  # pylint: disable=g-import-not-at-top  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/torch_tpu/_loader.py", line 45, in <module>
+    from torch_tpu._internal import env
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/torch_tpu/_versioned_so_loader.py", line 213, in create_module
+    return self._real_loader.create_module(spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: /home/huisun/flora/venv/lib/python3.12/site-packages/torch_tpu/_internal/../csrc/common/glue_2_15_0/libpywrap_2_15_0_common.so: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/transformers/__init__.py", line 26, in <module>
+    from . import dependency_versions_check
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/transformers/dependency_versions_check.py", line 16, in <module>
+    from .utils.versions import require_version, require_version_core
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/transformers/utils/__init__.py", line 33, in <module>
+    from .generic import (
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 442, in <module>
+    import torch.utils._pytree as _torch_pytree
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/torch/__init__.py", line 3608, in <module>
+    _import_device_backends()
+  File "/home/huisun/flora/venv/lib/python3.12/site-packages/torch/__init__.py", line 3565, in _import_device_backends
+    raise RuntimeError(
+RuntimeError: Failed to load the backend extension: torch_tpu. You can disable extension auto-loading with TORCH_DEVICE_BACKEND_AUTOLOAD=0.
+=== 2026-12-28T21:47:21Z EXIT 0
+
+
+
+######## 2026-12-28T214731Z  TPU VM: inspect torch_tpu glue versions
+######## log: 2026-12-28T214731Z_tpu_inspect_tt.log
+glue_2_11_0
+glue_2_12_0
+glue_2_13_0
+glue_2_14_0
+glue_2_15_0
+libxla_base.so
+Requires-Dist: numpy>=2
+Requires-Dist: absl-py>=2
+Requires-Dist: libtpu>=0.0.50
+Requires-Dist: portpicker>=1.6
+Requires-Dist: tensorboard>=2.20
+Requires-Dist: frozendict>=2
+Requires-Dist: immutabledict>=4
+Requires-Dist: pyzmq>=27
+Requires-Dist: torch>=2.11.0; python_version < '3.15'
+Requires-Dist: torch>=2.15.0; python_version >= '3.15'
+18:`<module>_<major>_<minor>_<patch>.so` (e.g. `env_2_12_0.so`). A
+99:  """Turns a torch version into a glue suffix ("2.13.0+cpu" -> "2_13_0")."""
+114:def _glue_suffix(so_name: str) -> str | None:
+118:  `env_2_12_0.so` -> `2_12_0`.
+121:    so_name: the artifact's filename (not its path), e.g. `env_2_12_0.so`.
+124:    The version suffix (e.g. `2_12_0`), or None if the filename carries no
+140:      if (suffix := _glue_suffix(so.name)) is not None
+157:    running: the installed PyTorch's version suffix (e.g. `2_12_0`), or None if
+280:  def _is_glue_module(self, modname: str) -> bool:
+282:    suffix = _glue_suffix(f"{modname}.so")
+295:    if self._is_glue_module(tail):
+304:    if self._is_glue_module(versioned_tail):
+348:      if not ispkg and self._is_glue_module(modname):
+torch
+torch-2.15.0+cpu.dist-info
+torch_tpu
+torch_tpu-0.3.0.dist-info
+torchgen
+
+
+
+######## 2026-12-28T214743Z  TPU VM: torch==2.15.0 fix, pip check, dataset and model download, TPU matmul check
+######## log: 2026-12-28T214743Z_tpu_tpu_setup3.log
+=== 2026-12-28T21:47:45Z STEP: ~/flora/venv/bin/python -m uv pip install -q --python ~/flora/venv/bin/python torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+=== 2026-12-28T21:47:48Z EXIT 0
+=== 2026-12-28T21:47:48Z STEP: ~/flora/venv/bin/python -m pip check
+No broken requirements found.
+=== 2026-12-28T21:47:49Z EXIT 0
+=== 2026-12-28T21:47:49Z STEP: ~/flora/venv/bin/python -m pip list 2>/dev/null | grep -i -E '^(torch|torch-tpu|numpy|transformers|tokenizers|accelerate|datasets|bitsandbytes|libtpu|tensorboard|pyarrow) '
+accelerate              0.27.2
+bitsandbytes            0.42.0
+datasets                2.17.1
+libtpu                  0.0.55
+numpy                   2.6.0
+pyarrow                 27.0.0
+tensorboard             2.22.0
+tokenizers              0.15.2
+torch                   2.15.0+cpu
+transformers            4.38.2
+=== 2026-12-28T21:47:49Z EXIT 0
+=== 2026-12-28T21:47:49Z STEP: cd ~/flora && HF_HOME=~/flora/hf ~/flora/venv/bin/python -c 'import torch, torch_tpu, numpy, transformers, datasets, accelerate; print(torch.__version__, numpy.__version__); from datasets import load_dataset; d=load_dataset("wikitext","wikitext-2-raw-v1"); print(d); from transformers import AutoTokenizer, AutoModelForCausalLM; t=AutoTokenizer.from_pretrained("gpt2"); m=AutoModelForCausalLM.from_pretrained("gpt2"); print("ok", sum(p.numel() for p in m.parameters())); x=torch.ones(2,2,device="tpu"); print((x@x).cpu())' 2>&1 | grep -v -E 'Downloading|Generating|it/s\]' 
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798494474.739436    3350 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/flora/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798494477.464176    3350 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798494477.465747    3350 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+2.15.0+cpu 2.6.0
+/home/huisun/flora/venv/lib/python3.12/site-packages/huggingface_hub/file_download.py:949: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+I0000 00:00:1798494501.945545    3350 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798494502.373485    3350 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+I0000 00:00:1798494502.382156    3585 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798494502.382169    3585 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1798494503.634421    3350 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798494503.634445    3350 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=2
+num_cache_hits=0 {0.0%}
+num_compilations=2
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+DatasetDict({
+    test: Dataset({
+        features: ['text'],
+        num_rows: 4358
+    })
+    train: Dataset({
+        features: ['text'],
+        num_rows: 36718
+    })
+    validation: Dataset({
+        features: ['text'],
+        num_rows: 3760
+    })
+})
+ok 124439808
+tensor([[2., 2.],
+        [2., 2.]])
+=== 2026-12-28T21:48:25Z EXIT 0
+
