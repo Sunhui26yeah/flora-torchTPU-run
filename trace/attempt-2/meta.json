@@ -1,0 +1,53 @@
+{
+ "attempt": 2,
+ "type": "smoke",
+ "sha": "428a3cd20984d8b0b24d52d3b73ab6ff4dda9ebb",
+ "branch": "attempt-2",
+ "pr": 19,
+ "start_utc": "2026-12-28T22:08:16Z",
+ "end_utc": "2026-12-28T22:10:01Z",
+ "exit_code": 0,
+ "wall_time_s": 105.377672233,
+ "consistency": {
+  "S1 all training losses and eval loss finite": {
+   "metric": "S1 all training losses and eval loss finite",
+   "tpu": true,
+   "gpu": true,
+   "difference": null,
+   "threshold": "finite",
+   "pass": true
+  },
+  "S2 training loss at step 1 (nats)": {
+   "metric": "S2 training loss at step 1 (nats)",
+   "tpu": 3.8193,
+   "gpu": 3.8184,
+   "difference": 0.001,
+   "threshold": 0.05,
+   "pass": true
+  },
+  "S3 mean training loss, steps 1-50 (nats)": {
+   "metric": "S3 mean training loss, steps 1-50 (nats)",
+   "tpu": 3.5618,
+   "gpu": 3.5537,
+   "difference": 0.0081,
+   "threshold": 0.05,
+   "pass": true
+  },
+  "S4 eval perplexity at step 50 (relative difference)": {
+   "metric": "S4 eval perplexity at step 50 (relative difference)",
+   "tpu": 26.609,
+   "gpu": 26.609,
+   "difference": 0.0,
+   "threshold": "5%",
+   "pass": true
+  }
+ },
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": [
+  18,
+  13,
+  16
+ ],
+ "opened_issue": null
+}

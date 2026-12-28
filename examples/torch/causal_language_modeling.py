@@ -10,6 +10,7 @@
 
 
 import argparse
+import importlib.util
 import logging
 import math
 import os
@@ -262,6 +263,11 @@ def main():
     # Initialize the accelerator. We will let the accelerator handle device placement for us in this example.
     # If we're using tracking, we also need to initialize it here and it will by default pick up all supported trackers
     # in the environment
+    # TorchTPU: accelerate does not detect the TPU and would fall back to the CPU; name the device explicitly
+    # (accelerate's PartialState reads ACCELERATE_TORCH_DEVICE). No effect when CUDA is available.
+    if importlib.util.find_spec("torch_tpu") is not None and not torch.cuda.is_available():
+        os.environ.setdefault("ACCELERATE_TORCH_DEVICE", "tpu")
+
     accelerator_log_kwargs = {}
 
     if args.with_tracking:
